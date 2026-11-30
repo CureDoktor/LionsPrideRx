@@ -1,1 +1,1 @@
-export { default } from "@/pages/new-homepage";
+export { default } from "@components/Home";
