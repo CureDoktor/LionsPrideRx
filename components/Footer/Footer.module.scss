@@ -1,0 +1,135 @@
+$ink: #121110;
+$paper: #f3efe7;
+$red: #e2231a;
+$ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+$mono: ui-monospace, "IBM Plex Mono", SFMono-Regular, monospace;
+
+@mixin hover { @media (hover: hover) and (pointer: fine) { @content; } }
+
+.footer {
+  font-family: var(--font-archivo), "Archivo", sans-serif;
+  margin-top: auto;
+  background: $ink;
+  color: rgba(243, 239, 231, 0.72);
+  width: 100%;
+  font-size: 15px;
+  line-height: 1.6;
+  border-top: 4px solid $red;
+}
+
+.inner {
+  max-width: 1320px;
+  margin: 0 auto;
+  padding: 72px 20px 32px;
+  @media (min-width: 768px) { padding: 88px 32px 32px; }
+  @media (min-width: 1200px) { padding: 96px 48px 36px; }
+}
+
+.top {
+  display: grid;
+  gap: 40px;
+  @media (min-width: 768px) { grid-template-columns: 1.6fr 1fr 1fr; gap: 48px; }
+}
+
+.logo { width: 220px; height: auto; }
+
+.tagline {
+  margin: 20px 0 28px;
+  color: rgba(243, 239, 231, 0.72);
+  max-width: 360px;
+}
+
+.label {
+  display: block;
+  font-family: $mono;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 231, 0.45);
+  margin-bottom: 6px;
+}
+
+.phone {
+  font-size: 28px;
+  font-weight: 700;
+  color: $paper !important;
+  text-decoration: none !important;
+  letter-spacing: 0.01em;
+  transition: color 200ms ease;
+  @include hover { &:hover { color: $red !important; } }
+}
+
+.menu {
+  h5 {
+    font-family: $mono;
+    font-size: 11px;
+    font-weight: 400;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: rgba(243, 239, 231, 0.45);
+    margin: 0 0 16px;
+  }
+  ul { list-style: none; margin: 0; padding: 0; }
+  li { margin: 0 0 10px; }
+  a {
+    position: relative;
+    color: $paper !important;
+    text-decoration: none !important;
+    font-weight: 500;
+    background-image: linear-gradient($red, $red);
+    background-size: 0% 1.5px;
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    transition: background-size 250ms $ease-out;
+    @include hover { &:hover { background-size: 100% 1.5px; } }
+  }
+}
+
+.trust {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  margin-top: 56px;
+  padding: 24px 0;
+  border-top: 1px solid rgba(243, 239, 231, 0.12);
+  border-bottom: 1px solid rgba(243, 239, 231, 0.12);
+}
+
+.cards {
+  display: flex;
+  gap: 8px;
+  img { border-radius: 6px; }
+}
+
+.badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 24px;
+  img { border-radius: 4px; }
+}
+
+.disclaimer {
+  margin: 28px 0 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: rgba(243, 239, 231, 0.45);
+  max-width: 1040px;
+}
+
+.bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 32px;
+  font-family: $mono;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: rgba(243, 239, 231, 0.45);
+  p { margin: 0; }
+}
+
+.rx { color: $red; }
